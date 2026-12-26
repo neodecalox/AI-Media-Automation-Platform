@@ -1,9 +1,9 @@
 # M3 status
 
-Updated: 2026-12-26 16:52 Asia/Tomsk (UTC+7)
+Updated: 2026-12-26 15:55 Asia/Tomsk (UTC+7)
 Milestone: M3 — BYOD / Phone Bank
 Production readiness: not claimed
-Gate: **simulator acceptance passed locally; real-device and multi-network criteria blocked; CI pending after push**
+Gate: **simulator acceptance passed locally and in CI; real-device and multi-network criteria blocked**
 
 ## Scope
 
@@ -47,6 +47,15 @@ Live native stack:
 - Browser: empty Device Manager, one-time enrollment token, enrolled gateway `browser-gateway · online`, simulator device labeled as not a real phone, get_health QUEUED → SUCCEEDED with observed result JSON, English and 390px layout, logout redirect
 - Result JSON contained `source`, `model=gateway-simulator`, `os_version`, and `device_status`. No battery percentage was invented.
 
+## CI evidence
+
+GitHub Actions on commit `25962995d8a9090fcf84c87b4c4e4d72753f4266` (PR #5):
+
+- `CI / api` succeeded, including `python -m pytest tests/test_m3_acceptance.py` → `4 passed`
+- `CI / web` succeeded
+- `CI / compose` succeeded: `/healthz`, `/readyz`, and dashboard responded
+- All 6 checks on the head commit completed without failures
+
 ## Decisions
 
 - Enrollment tokens are one-time, hashed, and expire after 10 minutes. See `docs/adr/0006-m3-gateway-enrollment.md`.
@@ -64,4 +73,4 @@ Live native stack:
 
 ## Next action
 
-Push M3, wait for CI on the simulator acceptance tests, and keep AC-11 through AC-16 and AC-19 blocked until the owner provides devices and networks.
+Keep AC-11 through AC-16 and AC-19 blocked until the owner provides authorized Android devices, distinct networks, and Tailscale or equivalent private access. Do not start M4.
