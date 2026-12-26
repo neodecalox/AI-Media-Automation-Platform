@@ -2,7 +2,7 @@
 
 Control plane for multi-tenant media workflows and BYOD Android gateways.
 
-This repository has passed **M1 SaaS core**. It is not production ready.
+This repository is in **M2 orchestration**. It is not production ready.
 
 Primary specification: [`production.md`](production.md)
 
@@ -13,8 +13,10 @@ Primary specification: [`production.md`](production.md)
 - Audit events, usage ledger, and media quotas
 - Next.js dashboard for sign-in, organization switching, projects, assets, and usage
 - FastAPI `/healthz`, `/readyz`, and `/api/v1/system/status`
+- Job submit, lease/fencing, CPU worker claim, and real FFmpeg trim/render
+- Job timeline, cooperative cancellation, and usage ledger entries for completed renders
 
-M1 gate passed. Jobs, FFmpeg orchestration, and gateway enrollment remain later milestones until their own acceptance tests pass.
+Gateway enrollment remains M3.
 
 ## Local quickstart (Docker Compose)
 
@@ -44,7 +46,7 @@ python -m ruff check src tests
 python -m pytest
 
 # After PostgreSQL is migrated:
-# AMAP_INTEGRATION=1 python -m pytest tests/test_m1_acceptance.py
+# AMAP_INTEGRATION=1 python -m pytest tests/test_m1_acceptance.py tests/test_m2_acceptance.py
 
 cd ../web
 npm ci
@@ -54,10 +56,10 @@ npm test
 npm run build
 ```
 
-Native API startup needs `AMAP_AUTH_SECRET` of at least 32 characters, a migrated database, and `ffprobe` on `PATH` for video validation.
+Native API startup needs `AMAP_AUTH_SECRET` and `AMAP_WORKER_TOKEN` of at least 32 characters, a migrated database, and `ffprobe`/`ffmpeg` on `PATH`. Start `services/worker-cpu/main.py` so queued trim jobs can run.
 
 ## Production notes
 
-Do not deploy from a source checkout. Staging and production must use tested images, private database/Redis, HTTPS, and owner-approved infrastructure. See `docs/implementation-plan.md`, `docs/m0-status.md`, and `docs/m1-status.md`.
+Do not deploy from a source checkout. Staging and production must use tested images, private database/Redis, HTTPS, and owner-approved infrastructure. See `docs/implementation-plan.md`, `docs/m0-status.md`, `docs/m1-status.md`, and `docs/m2-status.md`.
 
 Never commit `.env`, provider keys, Tailscale auth keys, or customer media.

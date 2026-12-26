@@ -110,12 +110,20 @@ def create_organization(
             },
         )
     )
-    for module in ("device", "workflow", "clip"):
+    db.add(
+        TenantEntitlement(
+            tenant_id=tenant.id,
+            module="device",
+            enabled=False,
+            quota_config={},
+        )
+    )
+    for module in ("workflow", "clip"):
         db.add(
             TenantEntitlement(
                 tenant_id=tenant.id,
                 module=module,
-                enabled=False,
+                enabled=True,
                 quota_config={},
             )
         )

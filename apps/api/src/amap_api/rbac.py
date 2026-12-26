@@ -16,6 +16,9 @@ PERMISSIONS: dict[str, set[str]] = {
         "audit.read",
         "entitlements.manage",
         "agents.manage",
+        "jobs.read",
+        "jobs.write",
+        "jobs.cancel",
     },
     "admin": {
         "org.read",
@@ -30,6 +33,9 @@ PERMISSIONS: dict[str, set[str]] = {
         "audit.read",
         "entitlements.manage",
         "agents.manage",
+        "jobs.read",
+        "jobs.write",
+        "jobs.cancel",
     },
     "creator": {
         "org.read",
@@ -39,6 +45,9 @@ PERMISSIONS: dict[str, set[str]] = {
         "assets.read",
         "assets.write",
         "usage.read",
+        "jobs.read",
+        "jobs.write",
+        "jobs.cancel",
     },
     "reviewer": {
         "org.read",
@@ -46,6 +55,7 @@ PERMISSIONS: dict[str, set[str]] = {
         "projects.read",
         "assets.read",
         "usage.read",
+        "jobs.read",
     },
     "operator": {
         "org.read",
@@ -53,6 +63,8 @@ PERMISSIONS: dict[str, set[str]] = {
         "projects.read",
         "assets.read",
         "usage.read",
+        "jobs.read",
+        "jobs.cancel",
     },
     "viewer": {
         "org.read",
@@ -60,6 +72,7 @@ PERMISSIONS: dict[str, set[str]] = {
         "projects.read",
         "assets.read",
         "usage.read",
+        "jobs.read",
     },
 }
 

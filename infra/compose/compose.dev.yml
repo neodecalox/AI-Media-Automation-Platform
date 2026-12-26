@@ -76,6 +76,7 @@ services:
       AMAP_S3_SECRET_KEY: ${AMAP_S3_SECRET_KEY:-change-me-local-only}
       AMAP_STORAGE_BACKEND: ${AMAP_STORAGE_BACKEND:-s3}
       AMAP_AUTH_SECRET: ${AMAP_AUTH_SECRET:-change-me-local-auth-secret-32ch}
+      AMAP_WORKER_TOKEN: ${AMAP_WORKER_TOKEN:-change-me-local-worker-token-32}
       AMAP_WEB_ORIGIN: ${AMAP_WEB_ORIGIN:-http://localhost:3000}
     depends_on:
       postgres:
@@ -112,9 +113,13 @@ services:
     restart: unless-stopped
     environment:
       AMAP_REDIS_URL: redis://redis:6379/0
+      AMAP_API_BASE_URL: http://api:8000
+      AMAP_WORKER_TOKEN: ${AMAP_WORKER_TOKEN:-change-me-local-worker-token-32}
     depends_on:
       redis:
         condition: service_healthy
+      api:
+        condition: service_started
     networks:
       - internal
     mem_limit: 256m
@@ -124,6 +129,12 @@ services:
       context: ../..
       dockerfile: services/worker-cpu/Dockerfile
     restart: unless-stopped
+    environment:
+      AMAP_API_BASE_URL: http://api:8000
+      AMAP_WORKER_TOKEN: ${AMAP_WORKER_TOKEN:-change-me-local-worker-token-32}
+    depends_on:
+      api:
+        condition: service_started
     networks:
       - internal
     mem_limit: 512m
