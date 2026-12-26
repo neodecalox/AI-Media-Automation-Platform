@@ -36,10 +36,10 @@ def test_system_status_does_not_fabricate_operational_counts() -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["production_ready"] is False
-    assert body["milestone"] == "M2"
+    assert body["milestone"] == "M3"
     serialized = str(body).lower()
     for forbidden in ("online_gateways", "device_count", "demo", "sample_telemetry"):
         assert forbidden not in serialized
     assert body["modules"]["core"] == "saas_core"
-    assert body["modules"]["device"] == "not_enabled"
+    assert body["modules"]["device"] == "gateway_enrollment"
     assert body["modules"]["workflow"] == "orchestration"

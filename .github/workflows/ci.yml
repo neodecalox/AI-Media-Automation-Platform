@@ -73,6 +73,14 @@ jobs:
           AMAP_STORAGE_BACKEND: local
           AMAP_STORAGE_ROOT: /tmp/amap-ci-objects
         run: python -m pytest tests/test_m2_acceptance.py
+      - name: M3 acceptance
+        env:
+          AMAP_INTEGRATION: "1"
+          AMAP_AUTH_SECRET: ci-auth-secret-value-32chars-min
+          AMAP_WORKER_TOKEN: ci-worker-token-value-32chars-min
+          AMAP_STORAGE_BACKEND: local
+          AMAP_STORAGE_ROOT: /tmp/amap-ci-objects
+        run: python -m pytest tests/test_m3_acceptance.py
 
   web:
     runs-on: ubuntu-latest

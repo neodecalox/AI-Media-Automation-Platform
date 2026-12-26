@@ -2,7 +2,7 @@
 
 Control plane for multi-tenant media workflows and BYOD Android gateways.
 
-This repository completed **M2 orchestration**. M3 BYOD work is next. It is not production ready.
+This repository is in **M3 BYOD / Phone Bank**. It is not production ready.
 
 Primary specification: [`production.md`](production.md)
 
@@ -16,7 +16,7 @@ Primary specification: [`production.md`](production.md)
 - Job submit, lease/fencing, CPU worker claim, and real FFmpeg trim/render
 - Job timeline, cooperative cancellation, and usage ledger entries for completed renders
 
-Gateway enrollment remains M3.
+Gateway enrollment, simulator diagnostics, and Device Manager are M3. Real Android and multi-network tests stay blocked until the owner provides devices and networks.
 
 ## Local quickstart (Docker Compose)
 

@@ -22,6 +22,7 @@ type Job = {
   cancel_requested_at: string | null;
   error_message: string | null;
   output_asset_ids: string[];
+  result?: Record<string, unknown> | null;
 };
 
 type JobEvent = {
@@ -42,6 +43,7 @@ export default function JobsPage() {
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
   const [events, setEvents] = useState<JobEvent[]>([]);
+  const [selectedResult, setSelectedResult] = useState<Record<string, unknown> | null>(null);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -143,11 +145,15 @@ export default function JobsPage() {
       return;
     }
     setSelectedJobId(jobId);
-    const result = await apiRequest<{ items: JobEvent[] }>(`/api/v1/jobs/${jobId}/events`, {
-      token,
-      organizationId,
-    });
-    setEvents(result.items);
+    const [eventResult, jobResult] = await Promise.all([
+      apiRequest<{ items: JobEvent[] }>(`/api/v1/jobs/${jobId}/events`, {
+        token,
+        organizationId,
+      }),
+      apiRequest<Job>(`/api/v1/jobs/${jobId}`, { token, organizationId }),
+    ]);
+    setEvents(eventResult.items);
+    setSelectedResult(jobResult.result ?? null);
   }
 
   async function cancelJob(jobId: string) {
@@ -254,6 +260,9 @@ export default function JobsPage() {
                 </div>
                 {job.cancel_requested_at && job.state === "RUNNING" ? <div>{copy.cancelPending}</div> : null}
                 {job.error_message ? <div>{job.error_message}</div> : null}
+                {job.result ? (
+                  <pre className="mt-2 overflow-x-auto text-xs">{JSON.stringify(job.result, null, 2)}</pre>
+                ) : null}
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button
                     type="button"
@@ -299,6 +308,9 @@ export default function JobsPage() {
                 </li>
               ))}
             </ol>
+            {selectedResult ? (
+              <pre className="mt-2 overflow-x-auto text-xs">{JSON.stringify(selectedResult, null, 2)}</pre>
+            ) : null}
           </div>
         ) : null}
         {downloadUrl ? (

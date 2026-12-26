@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from amap_api.config import get_settings
 from amap_api.db import get_session
 from amap_api.deps import AuthContext, require_tenant_permission
+from amap_api.gateways import submit_health_job
 from amap_api.jobs import cancel_job, retry_job, serialize_job, submit_trim_job
 from amap_api.models import Job, JobEvent, WorkflowRun
 
@@ -43,10 +44,26 @@ def create_job(
     db: Session = Depends(get_session),
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
 ) -> dict:
-    if payload.type != "clip.trim_render":
-        raise HTTPException(status_code=422, detail="Unsupported job type")
     if not idempotency_key:
         raise HTTPException(status_code=422, detail="Idempotency-Key is required")
+    if payload.type == "device.get_health":
+        try:
+            device_id = UUID(str(payload.inputs.get("device_id") or payload.inputs.get("target_id")))
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(status_code=422, detail="inputs.device_id must be a UUID") from exc
+        job = submit_health_job(
+            db,
+            tenant_id=auth.tenant_id,
+            user_id=auth.user.id,
+            device_id=device_id,
+            payload=payload.output_constraints or payload.inputs.get("payload") or {},
+            idempotency_key=idempotency_key,
+        )
+        body = serialize_job(db, job)
+        db.commit()
+        return body
+    if payload.type != "clip.trim_render":
+        raise HTTPException(status_code=422, detail="Unsupported job type")
     try:
         asset_id = UUID(str(payload.inputs.get("asset_id")))
     except (TypeError, ValueError) as exc:

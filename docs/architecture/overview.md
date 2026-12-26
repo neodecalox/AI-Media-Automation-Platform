@@ -12,6 +12,7 @@ Execution-plane processes:
 
 - `services/orchestrator` reconciles expired leases and publishes outbox notifications
 - `services/worker-cpu` claims trim/render jobs and runs FFmpeg
-- `agents/gateway/simulator` remains an empty inventory until M3
+- `agents/gateway/simulator` enrolls as a labeled simulator and runs allowlisted diagnostics
+- `agents/gateway/agent.py` is the outbound host agent with local ADB detection
 
 See `docs/adr/0001-architecture.md`.
