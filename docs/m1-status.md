@@ -1,9 +1,9 @@
 # M1 status
 
-Updated: 2026-12-26 15:30 Asia/Tomsk (UTC+7)
+Updated: 2026-12-26 15:35 Asia/Tomsk (UTC+7)
 Milestone: M1 — SaaS core
 Production readiness: not claimed
-Gate: **local acceptance passed; CI pending after push**
+Gate: **passed**
 
 ## Scope
 
@@ -42,6 +42,15 @@ Browser verification on the native stack:
 - English/dark toggles and 390px layout remained usable
 - Sign-out revoked the session and protected routes redirected to login
 
+## CI evidence
+
+GitHub Actions on commit `c63622a20dc1675900c2267558dac23ebbf5d52d` (PR #2):
+
+- `CI / api` succeeded, including `python -m pytest tests/test_m1_acceptance.py` → `4 passed`
+- `CI / web` succeeded
+- `CI / compose` succeeded
+- All 6 checks on the head commit completed without failures
+
 ## Decisions
 
 - Local email/password identity until the owner chooses an OIDC provider. See `docs/adr/0004-local-identity.md`.
@@ -53,9 +62,9 @@ Browser verification on the native stack:
 - No owner-selected identity provider, mail delivery, or production secret manager.
 - Invitation and password-reset tokens are returned only in local/test.
 - Gateway enrollment remains M3. M1 only separates agent credentials from human sessions.
-- Docker Engine is unavailable on this VM, so Compose `up` was not re-run locally.
-- M2 has not started.
+- Docker Engine is unavailable on this VM, so Compose `up` was not re-run locally. Compose health was proven in GitHub Actions.
+- Production readiness is not claimed.
 
 ## Next action
 
-Push M1, wait for CI, then record the gate. Do not start M2 until CI and the M1 exit criteria are green.
+M1 gate is accepted. M2 orchestration may start: job state machine, outbox, CPU worker, and real FFmpeg trim/render.

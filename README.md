@@ -2,7 +2,7 @@
 
 Control plane for multi-tenant media workflows and BYOD Android gateways.
 
-This repository is in **M1 SaaS core**. It is not production ready.
+This repository has passed **M1 SaaS core**. It is not production ready.
 
 Primary specification: [`production.md`](production.md)
 
@@ -14,7 +14,7 @@ Primary specification: [`production.md`](production.md)
 - Next.js dashboard for sign-in, organization switching, projects, assets, and usage
 - FastAPI `/healthz`, `/readyz`, and `/api/v1/system/status`
 
-Jobs, FFmpeg orchestration, and gateway enrollment are later milestones.
+M1 gate passed. Jobs, FFmpeg orchestration, and gateway enrollment remain later milestones until their own acceptance tests pass.
 
 ## Local quickstart (Docker Compose)
 
