@@ -114,8 +114,8 @@ def create_organization(
         TenantEntitlement(
             tenant_id=tenant.id,
             module="device",
-            enabled=False,
-            quota_config={},
+            enabled=True,
+            quota_config={"gateway_count": 1, "device_count": 5},
         )
     )
     for module in ("workflow", "clip"):

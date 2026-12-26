@@ -51,12 +51,12 @@ Exit: AC-11 through AC-20 for the real pilot scope; no public ADB.
 
 | ID | Task | Maps to | Depends on |
 |---|---|---|---|
-| P0-013 | Agent enrollment, credential rotation, gateway simulator | FR-DEVICE-01, AC-17, AC-20 | M2 |
-| P0-014 | Agent runtime, heartbeat, inventory, local ADB detection | FR-DEVICE-02, FR-GATEWAY-01 | P0-013 |
-| P0-015 | Claim API, allowlisted diagnostic actions, result integration | FR-GATEWAY-01, AC-14, AC-18 | P0-014 |
-| P0-016 | Device Manager UI, revoke, error handling | PRD §12, AC-16 | P0-015 |
-| P0-017 | Tailscale policy and networks A/B with real Android | AC-11, AC-12, AC-13 | Owner tailnet + devices |
-| P0-018 | Offline/reconnect and adversarial boundary tests | AC-15, AC-19 | P0-017 |
+| P0-013 | Agent enrollment, credential rotation, gateway simulator | FR-DEVICE-01, AC-17, AC-20 | M2 | Implemented; AC-17/AC-20 passed locally |
+| P0-014 | Agent runtime, heartbeat, inventory, local ADB detection | FR-DEVICE-02, FR-GATEWAY-01 | P0-013 | Implemented; local ADB detection returns an empty list when no device is attached |
+| P0-015 | Claim API, allowlisted diagnostic actions, result integration | FR-GATEWAY-01, AC-14, AC-18 | P0-014 | Implemented; AC-18 passed locally. AC-14 real-device result remains blocked |
+| P0-016 | Device Manager UI, revoke, error handling | PRD §12, AC-16 | P0-015 | Implemented; browser flow verified locally. Real revoke/network AC-16 remains blocked |
+| P0-017 | Tailscale policy and networks A/B with real Android | AC-11, AC-12, AC-13 | Owner tailnet + devices | Blocked on owner devices/networks |
+| P0-018 | Offline/reconnect and adversarial boundary tests | AC-15, AC-19 | P0-017 | Simulator lease tests in progress; real network tests blocked |
 
 Real Android and multi-network tests stay **blocked** until the owner provides authorized devices and distinct networks. Simulator tests do not replace AC-11–AC-19.
 
@@ -97,4 +97,4 @@ M0 bootstrap
 
 ## Current blockers
 
-M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 gate passed on commit `c63622a`. See `docs/m1-status.md`. M2 gate passed on commit `3d241e0`. See `docs/m2-status.md`. M3 may start. Real Android and multi-network tests remain blocked until the owner provides authorized devices and distinct networks.
+M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 gate passed on commit `c63622a`. See `docs/m1-status.md`. M2 gate passed on commit `3d241e0`. See `docs/m2-status.md`. M3 simulator work is in progress. See `docs/m3-status.md`. Real Android and multi-network tests remain blocked until the owner provides authorized devices and distinct networks. Do not start M4.

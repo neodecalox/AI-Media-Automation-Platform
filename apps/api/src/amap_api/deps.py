@@ -113,6 +113,7 @@ def get_agent_context(
     token = _bearer_token(request)
     if not token or not token.startswith("amap_agent_"):
         raise HTTPException(status_code=401, detail="Agent credential required")
+    set_rls_context(db, user_id=None, tenant_id=None, worker=True)
     principal = db.scalar(
         select(ServicePrincipal).where(ServicePrincipal.token_hash == hash_token(token))
     )

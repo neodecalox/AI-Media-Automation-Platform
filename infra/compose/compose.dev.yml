@@ -144,6 +144,14 @@ services:
       context: ../..
       dockerfile: agents/gateway/simulator/Dockerfile
     restart: unless-stopped
+    environment:
+      AMAP_API_BASE_URL: http://api:8000
+      AMAP_ENROLLMENT_TOKEN: ${AMAP_ENROLLMENT_TOKEN:-}
+      AMAP_AGENT_TOKEN: ${AMAP_AGENT_TOKEN:-}
+      AMAP_GATEWAY_LABEL: ${AMAP_GATEWAY_LABEL:-compose-simulator}
+    depends_on:
+      api:
+        condition: service_started
     networks:
       - internal
     mem_limit: 128m

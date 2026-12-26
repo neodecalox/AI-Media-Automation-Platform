@@ -13,7 +13,7 @@ from amap_api.config import get_settings
 from amap_api.errors import register_exception_handlers
 from amap_api.health import readiness_report
 from amap_api.logging import configure_logging
-from amap_api.routers import agent, assets, auth, jobs, orgs, projects, usage, worker
+from amap_api.routers import agent, assets, auth, gateways, jobs, orgs, projects, usage, worker
 
 configure_logging(get_settings().log_level)
 logger = logging.getLogger("amap.api")
@@ -45,6 +45,7 @@ app.include_router(projects.router)
 app.include_router(assets.router)
 app.include_router(usage.router)
 app.include_router(jobs.router)
+app.include_router(gateways.router)
 app.include_router(worker.router)
 app.include_router(agent.router)
 
@@ -91,12 +92,12 @@ def system_status() -> dict[str, object]:
         "version": __version__,
         "environment": settings.env,
         "time_utc": datetime.now(UTC).isoformat(),
-        "milestone": "M2",
+        "milestone": "M3",
         "production_ready": False,
         "checks": report["checks"],
         "modules": {
             "core": "saas_core",
-            "device": "not_enabled",
+            "device": "gateway_enrollment",
             "workflow": "orchestration",
             "clip": "trim_render_spike",
         },

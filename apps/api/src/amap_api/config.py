@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     worker_token: str = ""
     job_lease_seconds: int = 30
     job_max_attempts: int = 3
+    enrollment_ttl_seconds: int = 600
+    gateway_offline_seconds: int = 60
+    gateway_credential_ttl_seconds: int = 86400
 
     @property
     def auto_verify_email(self) -> bool:
