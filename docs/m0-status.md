@@ -1,6 +1,6 @@
 # M0 status
 
-Updated: 2026-12-26 15:10 Asia/Tomsk (UTC+7)
+Updated: 2026-12-26 15:16 Asia/Tomsk (UTC+7)
 Milestone: M0 — Architecture and bootstrap
 Production readiness: not claimed
 
@@ -13,7 +13,7 @@ Production readiness: not claimed
 | Unit tests green | API 4 passed, 1 skipped without integration flag; web 3 passed; worker-cpu 2 passed |
 | Build green | `next build` succeeded |
 | Compose config valid | `docker-compose config` succeeded |
-| Compose stack healthy | **Blocked on this Windows VM**: Docker CLI is installed, Docker Engine/daemon is not. WSL/Virtual Machine Platform were enabled and require a reboot. CI job `compose` is the remaining proof. |
+| Compose stack healthy | First CI run failed: API container could not start because Alembic resolved `script_location` from the API workdir and missed `env.py`. Fixed by setting `script_location = %(here)s`. Re-run pending. |
 
 ## Commands and results
 
@@ -30,6 +30,9 @@ AMAP_INTEGRATION=1 ... python -m pytest tests/test_ready_integration.py
 python -m alembic -c migrations/alembic.ini upgrade head
 # Running upgrade -> 0001_m0_bootstrap
 # platform_bootstrap row: 1 | m0
+
+# After CI failure, Alembic was rechecked from apps/api with -c migrations/alembic.ini
+# current -> 0001_m0_bootstrap (head)
 
 npm run lint && npm run typecheck && npm test && npm run build
 # lint/typecheck/test/build succeeded; 3 Vitest tests passed
