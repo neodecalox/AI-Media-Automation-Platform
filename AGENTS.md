@@ -14,4 +14,4 @@ Read `production.md` first. It is the product specification and implementation c
 
 ## Current milestone
 
-M0 and M1 passed. Current work is M2 — Orchestration. See `docs/implementation-plan.md`, `docs/m1-status.md`, and `docs/m2-status.md`.
+M0, M1, and M2 passed. Current work is M3 — BYOD / Phone Bank. See `docs/implementation-plan.md`, `docs/m2-status.md`, and `docs/m3-status.md` once M3 work starts.

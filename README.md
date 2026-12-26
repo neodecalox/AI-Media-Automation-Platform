@@ -2,7 +2,7 @@
 
 Control plane for multi-tenant media workflows and BYOD Android gateways.
 
-This repository is in **M2 orchestration**. It is not production ready.
+This repository completed **M2 orchestration**. M3 BYOD work is next. It is not production ready.
 
 Primary specification: [`production.md`](production.md)
 
@@ -60,6 +60,6 @@ Native API startup needs `AMAP_AUTH_SECRET` and `AMAP_WORKER_TOKEN` of at least 
 
 ## Production notes
 
-Do not deploy from a source checkout. Staging and production must use tested images, private database/Redis, HTTPS, and owner-approved infrastructure. See `docs/implementation-plan.md`, `docs/m0-status.md`, `docs/m1-status.md`, and `docs/m2-status.md`.
+Do not deploy from a source checkout. Staging and production must use tested images, private database/Redis, HTTPS, and owner-approved infrastructure. See `docs/implementation-plan.md`, `docs/m0-status.md`, `docs/m1-status.md`, `docs/m2-status.md`, and `docs/m3-status.md` when present.
 
 Never commit `.env`, provider keys, Tailscale auth keys, or customer media.

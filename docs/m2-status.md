@@ -1,9 +1,9 @@
 # M2 status
 
-Updated: 2026-12-26 15:40 Asia/Tomsk (UTC+7)
+Updated: 2026-12-26 15:45 Asia/Tomsk (UTC+7)
 Milestone: M2 — Orchestration
 Production readiness: not claimed
-Gate: **local acceptance passed; CI pending after push**
+Gate: **passed**
 
 ## Scope
 
@@ -43,6 +43,15 @@ Live native stack:
 - Browser: register, upload MP4, submit trim/render, observe QUEUED → RUNNING → SUCCEEDED, timeline events, signed preview link, usage `job_render: 1`, English/dark, 390px layout, logout redirect
 - Source dropdown lists uploaded `source.mp4` and excludes job output files
 
+## CI evidence
+
+GitHub Actions on commit `3d241e0696d2dde1c6f97012155e60d7afaff983` (PR #4):
+
+- `CI / api` succeeded, including `python -m pytest tests/test_m2_acceptance.py` → `5 passed`
+- `CI / web` succeeded
+- `CI / compose` succeeded: `/healthz`, `/readyz`, and dashboard responded
+- All 6 checks on the head commit completed without failures
+
 ## Decisions
 
 - PostgreSQL leases and fencing tokens are the source of truth. See `docs/adr/0005-m2-job-lease.md`.
@@ -58,4 +67,4 @@ Live native stack:
 
 ## Next action
 
-Push M2, wait for CI, then record the gate. Do not start M3 until AC-05, AC-07, AC-08, and AC-09 are green in CI.
+M2 gate is accepted. M3 BYOD / Phone Bank may start: gateway enrollment, simulator, heartbeat, inventory, allowlisted diagnostics, and Device Manager. Real Android and multi-network tests stay blocked until the owner provides authorized devices and distinct networks.
