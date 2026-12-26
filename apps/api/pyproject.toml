@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amap-api"
+version = "0.1.0"
+description = "AI Media Automation Platform control-plane API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.168.5",
+  "uvicorn==0.58.0",
+  "sqlalchemy==2.1.10",
+  "alembic==1.20.1",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "psycopg[binary]==3.3.11",
+  "redis==8.2.1",
+  "httpx==0.29.0",
+  "python-json-logger==4.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "ruff==0.17.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

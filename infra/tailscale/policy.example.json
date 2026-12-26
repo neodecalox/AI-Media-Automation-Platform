@@ -1,0 +1,31 @@
+{
+  "tagOwners": {
+    "tag:control": ["autogroup:admin"],
+    "tag:worker": ["autogroup:admin"],
+    "tag:gateway": ["autogroup:admin"]
+  },
+  "grants": [
+    {
+      "src": ["autogroup:admin"],
+      "dst": ["tag:control"],
+      "ip": ["443", "22"]
+    },
+    {
+      "src": ["tag:gateway"],
+      "dst": ["tag:control"],
+      "ip": ["443"]
+    },
+    {
+      "src": ["tag:worker"],
+      "dst": ["tag:control"],
+      "ip": ["443"]
+    }
+  ],
+  "tests": [
+    {
+      "src": "tag:gateway",
+      "accept": ["tag:control:443"],
+      "deny": ["tag:control:5432", "tag:control:6379", "tag:gateway:443"]
+    }
+  ]
+}
