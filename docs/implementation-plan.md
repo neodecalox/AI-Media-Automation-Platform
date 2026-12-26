@@ -1,7 +1,7 @@
 # Implementation plan
 
 Primary specification: `production.md`
-Current milestone: **M1 — SaaS core** (M0 gate passed on 2026-12-26)
+Current milestone: **M2 — Orchestration** (M0 and M1 gates passed on 2026-12-26)
 Production readiness: **not claimed**
 
 This plan maps PRD milestones to FR/AC identifiers. A milestone is complete only after its exit tests pass. Later milestones stay blocked until the previous gate is accepted.
@@ -29,10 +29,10 @@ Exit: AC-02, AC-03, AC-04, AC-06 pass.
 
 | ID | Task | Maps to | Depends on |
 |---|---|---|---|
-| P0-005 | Identity/auth, tenant memberships, RBAC | FR-CORE-01, AC-02, AC-03 | M0 |
-| P0-006 | Migrations, signed upload/download, object validation | FR-MEDIA-01, AC-04, AC-06 | P0-005 |
-| P0-007 | Audit, usage ledger, entitlements | FR-CORE-02, AC-24 | P0-005 |
-| P0-008 | Dashboard shell and project list | PRD §12 | P0-005 |
+| P0-005 | Identity/auth, tenant memberships, RBAC | FR-CORE-01, AC-02, AC-03 | M0 | Done; AC-02/AC-03 passed locally and in CI |
+| P0-006 | Migrations, signed upload/download, object validation | FR-MEDIA-01, AC-04, AC-06 | P0-005 | Done; AC-04/AC-06 passed locally and in CI |
+| P0-007 | Audit, usage ledger, entitlements | FR-CORE-02, AC-24 | P0-005 | Done for M1 usage/audit reads |
+| P0-008 | Dashboard shell and project list | PRD §12 | P0-005 | Done; browser flow verified locally |
 
 ## M2 — Orchestration
 
@@ -97,4 +97,4 @@ M0 bootstrap
 
 ## Current blockers
 
-M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 is in progress; do not start M2 until AC-02, AC-03, AC-04, and AC-06 pass.
+M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 gate passed on commit `c63622a` with AC-02, AC-03, AC-04, and AC-06 green in CI. See `docs/m1-status.md`. M2 is the current milestone.

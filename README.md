@@ -2,19 +2,19 @@
 
 Control plane for multi-tenant media workflows and BYOD Android gateways.
 
-This repository is in **M0 bootstrap**. It is not production ready.
+This repository has passed **M1 SaaS core**. It is not production ready.
 
 Primary specification: [`production.md`](production.md)
 
-## What M0 provides
+## What M1 provides
 
+- Local email/password identity, organizations, memberships, and RBAC
+- Tenant-scoped projects, signed asset upload/download, and media validation
+- Audit events, usage ledger, and media quotas
+- Next.js dashboard for sign-in, organization switching, projects, assets, and usage
 - FastAPI `/healthz`, `/readyz`, and `/api/v1/system/status`
-- Next.js dashboard that shows live API status or an explicit error/empty state
-- Alembic initial migration
-- Development Compose topology with private PostgreSQL/Redis networking
-- CI workflow for lint, test, and build
 
-Auth, tenant isolation, uploads, jobs, and gateway enrollment are later milestones.
+M1 gate passed. Jobs, FFmpeg orchestration, and gateway enrollment remain later milestones until their own acceptance tests pass.
 
 ## Local quickstart (Docker Compose)
 
@@ -31,23 +31,20 @@ Then open:
 - API liveness: http://localhost:8000/healthz
 - API readiness: http://localhost:8000/readyz
 
-PostgreSQL and Redis are not published on host ports. They stay on the internal Compose network.
+PostgreSQL and Redis are not published on host ports. Development Compose publishes object storage on `127.0.0.1:9000` so browsers can use signed URLs. The bucket stays private.
 
-Run migrations after the API container is up:
+The API container runs `alembic upgrade head` on startup.
 
-```bash
-docker compose -f infra/compose/compose.dev.yml run --rm api alembic -c /app/migrations/alembic.ini upgrade head
-```
-
-The API image workdir is `/app/apps/api`. The migrate command above uses the copied Alembic config at `/app/migrations/alembic.ini`.
-
-## Local checks without claiming Compose health
+## Native local checks
 
 ```bash
 cd apps/api
 python -m pip install -e ".[dev]"
 python -m ruff check src tests
 python -m pytest
+
+# After PostgreSQL is migrated:
+# AMAP_INTEGRATION=1 python -m pytest tests/test_m1_acceptance.py
 
 cd ../web
 npm ci
@@ -57,8 +54,10 @@ npm test
 npm run build
 ```
 
+Native API startup needs `AMAP_AUTH_SECRET` of at least 32 characters, a migrated database, and `ffprobe` on `PATH` for video validation.
+
 ## Production notes
 
-Do not deploy from a source checkout. Staging and production must use tested images, private database/Redis, HTTPS, and owner-approved infrastructure. See `docs/implementation-plan.md` and `docs/m0-status.md`.
+Do not deploy from a source checkout. Staging and production must use tested images, private database/Redis, HTTPS, and owner-approved infrastructure. See `docs/implementation-plan.md`, `docs/m0-status.md`, and `docs/m1-status.md`.
 
 Never commit `.env`, provider keys, Tailscale auth keys, or customer media.

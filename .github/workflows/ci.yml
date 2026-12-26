@@ -45,17 +45,26 @@ jobs:
           python-version: "3.12"
       - name: Install API
         run: python -m pip install -e ".[dev]"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Lint
         run: python -m ruff check src tests
       - name: Unit tests
         run: python -m pytest
+      - name: Migrate
+        working-directory: migrations
+        run: python -m alembic upgrade head
       - name: Integration readiness
         env:
           AMAP_INTEGRATION: "1"
         run: python -m pytest tests/test_ready_integration.py
-      - name: Migrate
-        working-directory: migrations
-        run: python -m alembic upgrade head
+      - name: M1 acceptance
+        env:
+          AMAP_INTEGRATION: "1"
+          AMAP_AUTH_SECRET: ci-auth-secret-value-32chars-min
+          AMAP_STORAGE_BACKEND: local
+          AMAP_STORAGE_ROOT: /tmp/amap-ci-objects
+        run: python -m pytest tests/test_m1_acceptance.py
 
   web:
     runs-on: ubuntu-latest

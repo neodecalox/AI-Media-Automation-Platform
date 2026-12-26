@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
+import { useAuth } from "@/components/auth-provider";
 import { useLocale } from "@/components/locale-provider";
 
 const NAV = [
@@ -20,12 +21,28 @@ const NAV = [
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { copy, locale, setLocale, theme, setTheme } = useLocale();
+  const { user, loading, organizationId, setOrganizationId, logout } = useAuth();
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dataset.theme = theme;
   }, [locale, theme]);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace("/login");
+    }
+  }, [loading, user, router]);
+
+  if (loading || !user) {
+    return (
+      <main className="px-4 py-8">
+        <p>{copy.loading}</p>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -36,7 +53,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
-              {copy.milestone}: M0
+              {copy.milestone}: M1
             </p>
             <h1 className="text-xl font-semibold">{copy.product}</h1>
             <p className="text-sm" style={{ color: "var(--muted)" }}>
@@ -44,6 +61,24 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <label className="flex items-center gap-2 text-sm">
+              <span>{copy.activeOrganization}</span>
+              <select
+                className="rounded-md border px-2 py-2"
+                style={{ borderColor: "var(--line)", background: "var(--bg)" }}
+                value={organizationId ?? ""}
+                onChange={(event) => setOrganizationId(event.target.value)}
+              >
+                {user.organizations.length === 0 ? (
+                  <option value="">{copy.needOrganization}</option>
+                ) : null}
+                {user.organizations.map((organization) => (
+                  <option key={organization.id} value={organization.id}>
+                    {organization.name} ({organization.role})
+                  </option>
+                ))}
+              </select>
+            </label>
             <button
               type="button"
               className="rounded-md border px-3 py-2 text-sm"
@@ -64,6 +99,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 <option value="en">English</option>
               </select>
             </label>
+            <button
+              type="button"
+              className="rounded-md border px-3 py-2 text-sm"
+              style={{ borderColor: "var(--line)" }}
+              onClick={() => void logout()}
+            >
+              {copy.logout}
+            </button>
           </div>
         </div>
       </header>
