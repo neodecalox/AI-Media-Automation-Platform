@@ -13,6 +13,7 @@ from amap_api.config import get_settings
 from amap_api.errors import register_exception_handlers
 from amap_api.health import readiness_report
 from amap_api.logging import configure_logging
+from amap_api.routers import agent, assets, auth, orgs, projects, usage
 
 configure_logging(get_settings().log_level)
 logger = logging.getLogger("amap.api")
@@ -28,10 +29,22 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[get_settings().web_origin],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-Request-ID", "Idempotency-Key"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+        "X-Request-ID",
+        "Idempotency-Key",
+        "X-Organization-Id",
+    ],
 )
 register_exception_handlers(app)
+app.include_router(auth.router)
+app.include_router(orgs.router)
+app.include_router(projects.router)
+app.include_router(assets.router)
+app.include_router(usage.router)
+app.include_router(agent.router)
 
 
 @app.middleware("http")
@@ -76,11 +89,11 @@ def system_status() -> dict[str, object]:
         "version": __version__,
         "environment": settings.env,
         "time_utc": datetime.now(UTC).isoformat(),
-        "milestone": "M0",
+        "milestone": "M1",
         "production_ready": False,
         "checks": report["checks"],
         "modules": {
-            "core": "bootstrap",
+            "core": "saas_core",
             "device": "not_enabled",
             "workflow": "not_enabled",
             "clip": "not_enabled",

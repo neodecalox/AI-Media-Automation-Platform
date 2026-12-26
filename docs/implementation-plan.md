@@ -29,10 +29,10 @@ Exit: AC-02, AC-03, AC-04, AC-06 pass.
 
 | ID | Task | Maps to | Depends on |
 |---|---|---|---|
-| P0-005 | Identity/auth, tenant memberships, RBAC | FR-CORE-01, AC-02, AC-03 | M0 |
-| P0-006 | Migrations, signed upload/download, object validation | FR-MEDIA-01, AC-04, AC-06 | P0-005 |
-| P0-007 | Audit, usage ledger, entitlements | FR-CORE-02, AC-24 | P0-005 |
-| P0-008 | Dashboard shell and project list | PRD §12 | P0-005 |
+| P0-005 | Identity/auth, tenant memberships, RBAC | FR-CORE-01, AC-02, AC-03 | M0 | Implemented; AC-02/AC-03 passed locally |
+| P0-006 | Migrations, signed upload/download, object validation | FR-MEDIA-01, AC-04, AC-06 | P0-005 | Implemented; AC-04/AC-06 passed locally |
+| P0-007 | Audit, usage ledger, entitlements | FR-CORE-02, AC-24 | P0-005 | Implemented for M1 usage/audit reads |
+| P0-008 | Dashboard shell and project list | PRD §12 | P0-005 | Implemented; browser flow verified locally |
 
 ## M2 — Orchestration
 
