@@ -1,7 +1,7 @@
 # Implementation plan
 
 Primary specification: `production.md`
-Current milestone: **M0 — Architecture and bootstrap**
+Current milestone: **M1 — SaaS core** (M0 gate passed on 2026-12-26)
 Production readiness: **not claimed**
 
 This plan maps PRD milestones to FR/AC identifiers. A milestone is complete only after its exit tests pass. Later milestones stay blocked until the previous gate is accepted.
@@ -17,9 +17,9 @@ Exit: fresh clone quickstart works; lint/test/build green.
 | ID | Task | Maps to | Depends on | Status |
 |---|---|---|---|---|
 | P0-001 | Audit repository, ADRs, version pins, lockfiles | PRD §7, §20 | none | Done |
-| P0-002 | Scaffold web/API/contracts, Compose dev, `/healthz`, `/readyz`, initial migration | AC-01 (partial), first deliverable | P0-001 | Done locally; Compose `up` pending Engine/CI |
+| P0-002 | Scaffold web/API/contracts, Compose dev, `/healthz`, `/readyz`, initial migration | AC-01 (partial), first deliverable | P0-001 | Done; Compose health proven in CI |
 | P0-003 | Secrets/env conventions, private Compose network, baseline security | PRD §8, §13 | P0-002 | Done |
-| P0-004 | GitHub conventions, local issue backlog, CI checks | PRD §16 | P0-002 | Done locally; CI run pending after push |
+| P0-004 | GitHub conventions, local issue backlog, CI checks | PRD §16 | P0-002 | Done; CI green on `643dff6` |
 
 M0 does **not** implement auth, tenant isolation, uploads, jobs, or gateway enrollment. Those belong to M1–M3.
 
@@ -97,4 +97,4 @@ M0 bootstrap
 
 ## Current blockers
 
-See `docs/m0-status.md` after M0 verification. Do not treat unverified Compose startup as AC-01.
+M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 is in progress; do not start M2 until AC-02, AC-03, AC-04, and AC-06 pass.
