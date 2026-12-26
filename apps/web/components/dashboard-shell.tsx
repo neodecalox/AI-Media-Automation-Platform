@@ -53,7 +53,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>
-              {copy.milestone}: M1
+              {copy.milestone}: M2
             </p>
             <h1 className="text-xl font-semibold">{copy.product}</h1>
             <p className="text-sm" style={{ color: "var(--muted)" }}>

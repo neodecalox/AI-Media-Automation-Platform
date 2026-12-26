@@ -1,7 +1,7 @@
 # Implementation plan
 
 Primary specification: `production.md`
-Current milestone: **M2 — Orchestration** (M0 and M1 gates passed on 2026-12-26)
+Current milestone: **M3 — BYOD / Phone Bank** (M0, M1, and M2 gates passed on 2026-12-26)
 Production readiness: **not claimed**
 
 This plan maps PRD milestones to FR/AC identifiers. A milestone is complete only after its exit tests pass. Later milestones stay blocked until the previous gate is accepted.
@@ -40,10 +40,10 @@ Exit: AC-05, AC-07, AC-08, AC-09 pass.
 
 | ID | Task | Maps to | Depends on |
 |---|---|---|---|
-| P0-009 | Job state machine, outbox, dispatcher, lease/fencing | FR-JOB-01, AC-07 | M1 |
-| P0-010 | CPU worker and real FFmpeg trim/render | FR-CLIP-01 P0 spike, AC-05 | P0-009, P0-006 |
-| P0-011 | Workflow templates and job timeline UI | FR-JOB-01, PRD §12 | P0-009 |
-| P0-012 | Cancellation, retry, usage deduplication | AC-08, AC-09 | P0-009 |
+| P0-009 | Job state machine, outbox, dispatcher, lease/fencing | FR-JOB-01, AC-07 | M1 | Done; AC-07 passed locally and in CI |
+| P0-010 | CPU worker and real FFmpeg trim/render | FR-CLIP-01 P0 spike, AC-05 | P0-009, P0-006 | Done; AC-05 passed locally and in CI |
+| P0-011 | Workflow templates and job timeline UI | FR-JOB-01, PRD §12 | P0-009 | Done |
+| P0-012 | Cancellation, retry, usage deduplication | AC-08, AC-09 | P0-009 | Done; AC-08/AC-09 passed locally and in CI |
 
 ## M3 — BYOD / Phone Bank
 
@@ -97,4 +97,4 @@ M0 bootstrap
 
 ## Current blockers
 
-M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 gate passed on commit `c63622a` with AC-02, AC-03, AC-04, and AC-06 green in CI. See `docs/m1-status.md`. M2 is the current milestone.
+M0 Compose health is proven in CI. See `docs/m0-status.md`. M1 gate passed on commit `c63622a`. See `docs/m1-status.md`. M2 gate passed on commit `3d241e0`. See `docs/m2-status.md`. M3 may start. Real Android and multi-network tests remain blocked until the owner provides authorized devices and distinct networks.

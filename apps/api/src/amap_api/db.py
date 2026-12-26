@@ -39,7 +39,13 @@ def get_session() -> Generator[Session, None, None]:
         session.close()
 
 
-def set_rls_context(session: Session, *, user_id: UUID | None, tenant_id: UUID | None) -> None:
+def set_rls_context(
+    session: Session,
+    *,
+    user_id: UUID | None,
+    tenant_id: UUID | None,
+    worker: bool = False,
+) -> None:
     session.execute(
         text("SELECT set_config('app.user_id', :user_id, true)"),
         {"user_id": str(user_id) if user_id else ""},
@@ -47,4 +53,8 @@ def set_rls_context(session: Session, *, user_id: UUID | None, tenant_id: UUID |
     session.execute(
         text("SELECT set_config('app.tenant_id', :tenant_id, true)"),
         {"tenant_id": str(tenant_id) if tenant_id else ""},
+    )
+    session.execute(
+        text("SELECT set_config('app.worker', :worker, true)"),
+        {"worker": "true" if worker else ""},
     )

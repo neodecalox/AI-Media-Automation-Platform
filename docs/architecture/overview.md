@@ -1,4 +1,4 @@
-# Architecture overview (M0)
+# Architecture overview
 
 The control plane is a modular monolith:
 
@@ -8,10 +8,10 @@ The control plane is a modular monolith:
 - Redis is reserved for execution/notification
 - Object storage holds media bytes starting in M1
 
-Execution-plane processes in M0 only report health:
+Execution-plane processes:
 
-- `services/orchestrator`
-- `services/worker-cpu` (checks that FFmpeg is installed)
-- `agents/gateway/simulator` (empty inventory)
+- `services/orchestrator` reconciles expired leases and publishes outbox notifications
+- `services/worker-cpu` claims trim/render jobs and runs FFmpeg
+- `agents/gateway/simulator` remains an empty inventory until M3
 
 See `docs/adr/0001-architecture.md`.

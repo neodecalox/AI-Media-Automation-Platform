@@ -23,6 +23,7 @@ type RequestOptions = {
   method?: string;
   token?: string | null;
   organizationId?: string | null;
+  idempotencyKey?: string;
   body?: unknown;
 };
 
@@ -36,6 +37,9 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
   if (options.organizationId) {
     headers["X-Organization-Id"] = options.organizationId;
+  }
+  if (options.idempotencyKey) {
+    headers["Idempotency-Key"] = options.idempotencyKey;
   }
   const response = await fetch(`${apiBaseUrl()}${path}`, {
     method: options.method ?? "GET",

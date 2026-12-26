@@ -11,7 +11,7 @@ from amap_api.config import get_settings
 from amap_api.db import get_session, set_rls_context
 from amap_api.deps import AuthContext, require_tenant_permission
 from amap_api.media import MediaValidationError, validate_upload
-from amap_api.models import Asset, Project, UsageEvent
+from amap_api.models import Asset, Job, Project, UsageEvent
 from amap_api.quotas import assert_media_quota
 from amap_api.security import verify_object_token
 from amap_api.storage import StorageError, get_storage, object_key
@@ -37,6 +37,7 @@ def _serialize(asset: Asset) -> dict:
         "sha256": asset.sha256,
         "status": asset.status,
         "rejection_reason": asset.rejection_reason,
+        "origin": (asset.source_json or {}).get("origin", "upload"),
         "created_at": asset.created_at.isoformat() if asset.created_at else None,
     }
 
@@ -270,6 +271,15 @@ def delete_asset(
     db: Session = Depends(get_session),
 ) -> dict:
     asset = _get_asset(db, auth.tenant_id, asset_id)
+    active_job = db.scalar(
+        select(Job).where(
+            Job.tenant_id == auth.tenant_id,
+            Job.state.notin_(("SUCCEEDED", "FAILED", "CANCELED")),
+            Job.payload_json["asset_id"].astext == str(asset.id),
+        )
+    )
+    if active_job is not None:
+        raise HTTPException(status_code=409, detail="Asset is attached to an active job")
     asset.status = "deleted"
     asset.deleted_at = datetime.now(UTC)
     record_audit(

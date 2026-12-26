@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     default_media_quota_bytes: int = 104_857_600
     login_rate_limit: int = 10
     login_rate_window_seconds: int = 300
+    worker_token: str = ""
+    job_lease_seconds: int = 30
+    job_max_attempts: int = 3
 
     @property
     def auto_verify_email(self) -> bool:
@@ -47,6 +50,11 @@ class Settings(BaseSettings):
         if len(self.auth_secret) < 32:
             raise RuntimeError("AMAP_AUTH_SECRET must be at least 32 characters")
         return self.auth_secret
+
+    def require_worker_token(self) -> str:
+        if len(self.worker_token) < 32:
+            raise RuntimeError("AMAP_WORKER_TOKEN must be at least 32 characters")
+        return self.worker_token
 
 
 @lru_cache
